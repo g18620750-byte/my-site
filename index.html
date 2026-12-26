@@ -6,79 +6,59 @@
 <title>چت من</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.18);--blue:#0a84ff}
+:root{color-scheme:dark;--bg:#000;--txt:#fff;--dim:#8e8e93;--glass:rgba(118,118,128,.24);--line:rgba(255,255,255,.12);--solid:#1c1c1e;--mine:#48484e}
+body.light{color-scheme:light;--bg:#f2f2f7;--txt:#000;--glass:rgba(255,255,255,.65);--line:rgba(0,0,0,.1);--solid:#fff;--mine:#d6d6dc}
 *{box-sizing:border-box;margin:0;font-family:-apple-system,Vazirmatn,Tahoma,sans-serif}
-body{height:100dvh;overflow:hidden;background:#080a1c;color:#fff}
-.blob{position:fixed;width:75vmax;height:75vmax;border-radius:50%;background:radial-gradient(#7b3ff2 0,transparent 65%);top:-30vmax;right:-30vmax;animation:move 12s ease-in-out infinite alternate}
-.b2{background:radial-gradient(#0a84ff 0,transparent 65%);top:40%;right:40%;animation-delay:-5s}
-.b3{background:radial-gradient(#ff2d70 0,transparent 65%);top:65%;right:-30%;animation-delay:-9s}
-@keyframes move{to{transform:translate(-18vw,14vh) scale(1.25)}}
-@keyframes up{from{opacity:0;transform:translateY(24px) scale(.95)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.glass,#sheet{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 1px 0 var(--line),0 12px 40px #0006}
-.screen{display:none;position:relative;flex-direction:column;height:100dvh;max-width:600px;margin:auto;padding:10px;gap:10px}
-.screen.on{display:flex}
-#auth{justify-content:center;padding:22px}
-.card{border-radius:36px;padding:30px 22px;display:flex;flex-direction:column;gap:12px;text-align:center;animation:up .7s}
-.logo{width:92px;height:92px;margin:auto;border-radius:26px;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,#0a84ff,#bf5af2,#ff375f);box-shadow:0 14px 44px #bf5af299}
-h1{font-size:34px}
-input,textarea{width:100%;min-width:0;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#0004;color:#fff;font-size:16px}
-button,.btn{border:1px solid var(--line);border-radius:99px;padding:13px 18px;background:linear-gradient(180deg,#5ab0ff66,#0a84ff33);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 1px #fff7,inset 0 -1px 1px #fff2,0 6px 18px #0005;color:#fff;font-size:16px;font-weight:600;cursor:pointer;text-align:center}
-button:active{transform:scale(.96)}
-.ghost{background:var(--glass)}
-header,nav,#send{display:flex;gap:8px;align-items:center;border-radius:26px;padding:9px}
-header div{flex:1;min-width:0;padding-inline:8px}
-small{opacity:.65;display:block}
-nav button{flex:1}
-.scroll{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
-.row{display:flex;gap:12px;align-items:center;padding:12px;border-radius:22px;background:var(--glass);border:1px solid var(--line);cursor:pointer}
-.row>div{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.av{width:50px;height:50px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#5ac8fa,#bf5af2)}
-.badge{background:var(--blue);border-radius:20px;padding:2px 9px}
-.m{max-width:80%;align-self:flex-end;padding:9px 13px;border-radius:21px;background:#ffffff22;animation:up .3s;white-space:pre-wrap;overflow-wrap:anywhere;flex:none}
-.m.me{align-self:flex-start;background:linear-gradient(135deg,#0a84ff,#6e56ff)}
-.m img,.m video{max-width:100%;max-height:300px;border-radius:14px;display:block}
-audio{max-width:100%;width:240px;display:block}
-a{color:#fff}
-#send input[type=text]{flex:1}
-[hidden]{display:none!important}
-#sheet{display:none;position:fixed;inset:12% 0 0;max-width:600px;margin:auto;border-radius:36px 36px 0 0;background:#1a1c36e6;padding:18px;overflow-y:auto;flex-direction:column;gap:11px;text-align:center;z-index:5}
-#sheet.on{display:flex;animation:up .3s}
-#sheet>*{flex:none}
-#sheet .av{margin:auto}
-#stories{display:flex;gap:12px;overflow-x:auto;flex:none}
-#rings{display:flex;gap:12px}
-.story{flex:none;width:64px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-align:center;font-size:13px;white-space:nowrap;overflow:hidden;cursor:pointer}
-.story .av{margin:auto;border:3px solid #ff375f}
-#sheet img,#sheet video{max-width:100%;max-height:55vh;border-radius:20px;margin:auto}
-.logo{animation:float 3s ease-in-out infinite alternate}
-@keyframes float{to{transform:translateY(-12px) rotate(6deg)}}
-h1{background:linear-gradient(90deg,#5ac8fa,#bf5af2,#ff375f,#5ac8fa);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-@keyframes shine{to{background-position:300%}}
-.card>*{animation:up .6s backwards}
-.card>:nth-child(4){animation-delay:.1s}.card>:nth-child(5){animation-delay:.2s}.card>:nth-child(6){animation-delay:.3s}.card>:nth-child(7){animation-delay:.4s}
+body{height:100dvh;overflow:hidden;background:var(--bg);color:var(--txt);--fs:16px}
+.screen{display:none;position:relative;flex-direction:column;height:100dvh;max-width:600px;margin:auto}
+.screen.on{display:flex}[hidden]{display:none!important}
+input,textarea{width:100%;min-width:0;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--txt);font-size:16px}
+button,.btn{border:1px solid var(--line);border-radius:99px;padding:11px 18px;background:var(--glass);color:var(--txt);font-size:16px;cursor:pointer;text-align:center;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1px 1px #fff3}
+button:active,.row:active{opacity:.6}small{color:var(--dim);display:block}a{color:var(--txt)}audio{max-width:100%;width:240px;display:block}
+.card{margin:auto;width:100%;padding:28px;text-align:center}.step{display:flex;flex-direction:column;gap:14px}
+.logo{width:110px;height:110px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:44px;background:var(--glass) center/cover;border:1px solid var(--line)}
+#prev{position:absolute;top:12px;right:12px}
+header{display:flex;align-items:center;gap:8px;padding:10px}header h3,#info{flex:1;text-align:center;min-width:0}
+#search{margin:0 12px 8px;width:auto}
+.scroll{flex:1;overflow-y:auto;display:flex;flex-direction:column}#list{padding-bottom:90px}
+.row{display:flex;gap:12px;align-items:center;padding:7px 14px;cursor:pointer;flex:none}
+.row>div{flex:1;min-width:0;padding-bottom:7px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden}
+.row small{overflow:hidden;text-overflow:ellipsis}.end{font-size:12px;color:var(--dim);text-align:center}
+.av,.ic{width:54px;height:54px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-size:22px;color:#fff;background:linear-gradient(#a7a7b0,#6c6c75)}
+.ic{width:36px;height:36px;border-radius:10px;font-size:18px}#cav .av{width:40px;height:40px;font-size:18px}
+.badge{display:inline-block;background:var(--dim);color:#fff;border-radius:99px;padding:0 8px}.empty{text-align:center;padding:40px}
+nav{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:18px;right:18px;display:flex;padding:5px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+nav button{flex:1;border:0;background:none;box-shadow:none;font-size:12px;padding:5px}nav button.on{background:var(--glass)}
+#stories{display:flex;gap:12px;overflow-x:auto;flex:none;padding:0 14px 8px}#rings{display:flex;gap:12px}
+.story{flex:none;width:64px;padding:0;border:0;background:none;box-shadow:none;text-align:center;font-size:12px;white-space:nowrap;overflow:hidden}.story .av{margin:auto;border:2px solid var(--txt)}
+#msgs{padding:10px;gap:4px;background:radial-gradient(var(--line) 1px,transparent 1.5px) 0 0/22px 22px}
+.m{max-width:80%;align-self:flex-end;padding:7px 12px;border-radius:18px;background:var(--solid);white-space:pre-wrap;overflow-wrap:anywhere;flex:none;font-size:var(--fs)}
+.m.me{align-self:flex-start;background:var(--mine)}.m small{font-size:11px}.m .quote{border-inline-start:3px solid var(--txt);padding-inline-start:6px}
+.m img,.m video{max-width:100%;max-height:300px;border-radius:12px;display:block}
+#send{display:flex;gap:6px;padding:8px}#send input[type=text]{flex:1;border-radius:99px}#send button,#send .btn{padding:10px 14px}
+#sheet{display:none;position:fixed;inset:0;max-width:600px;margin:auto;background:var(--bg);padding:16px;overflow-y:auto;flex-direction:column;gap:11px;text-align:center;z-index:5}
+#sheet.on{display:flex}#sheet>*{flex:none}#sheet .av{width:100px;height:100px;margin:auto;font-size:40px}
+#sheet img:not(.av),#sheet video{max-width:100%;max-height:60vh;border-radius:16px;margin:auto}
 </style>
 </head>
 <body>
-<i class="blob"></i><i class="blob b2"></i><i class="blob b3"></i>
-<section class="screen on" id="auth"><div class="card glass">
-<div class="logo" id="logo">💬</div><h1>چت من</h1><small>پیام بده، گروه بساز، آهنگ بفرست</small>
-<input id="u" placeholder="آیدی انگلیسی" dir="ltr" autocapitalize="off">
-<input id="p" type="password" placeholder="رمز (حداقل ۶ حرف)" dir="ltr">
-<input id="n" placeholder="اسمت (فقط برای ثبت‌نام)" maxlength="40">
-<button id="login">ورود</button><button id="signup" class="ghost">ساخت اکانت جدید</button>
-<small id="err"></small>
-</div></section>
+<section class="screen on" id="auth"><button id="prev">›</button><div class="card">
+<div class="step" data-s="0"><div class="logo">✈️</div><h1>چت من</h1><small>پیام‌رسان سریع و رایگان</small><button id="goSign">ساخت اکانت</button><button id="goLogin">ورود</button></div>
+<div class="step" data-s="1"><h2>آیدی</h2><small>۴ تا ۲۰ حرف انگلیسی، عدد یا _</small><input id="u" placeholder="username" dir="ltr" autocapitalize="off"><button id="n1">بعدی</button></div>
+<div class="step" data-s="2"><h2>رمز عبور</h2><small>حداقل ۶ حرف</small><input id="p" type="password" dir="ltr"><button id="n2">بعدی</button></div>
+<div class="step" data-s="3"><h2>پروفایلت</h2><label class="logo" id="picView">📷<input type="file" id="pic" accept="image/*" hidden></label><input id="n" placeholder="اسم" maxlength="40"><button id="signup">تمام</button></div>
+<small id="err"></small></div></section>
 
 <section class="screen" id="home">
-<header class="glass"><div><h2>چت‌ها</h2></div></header>
+<header><h3 id="htitle">چت‌ها</h3><button id="newBtn">✏️</button></header>
+<input id="search" placeholder="🔍 جستجو">
 <div id="stories"><label class="story"><span class="av">＋</span>استوری<input type="file" id="storyFile" accept="image/*,video/*" hidden></label><span id="rings"></span></div>
 <div class="scroll" id="list"></div>
-<nav class="glass"><button id="newBtn">＋ جدید</button><button id="meBtn" class="ghost">پروفایل من</button></nav>
+<nav><button data-t="contacts">👤<br>مخاطبین</button><button data-t="chats">💬<br>چت‌ها</button><button data-t="settings">⚙️<br>تنظیمات</button></nav>
 </section>
 
 <section class="screen" id="chat">
-<header class="glass"><button id="back" class="ghost">‹</button><div id="info"><b id="ctitle"></b><small id="csub"></small></div></header>
+<header class="glass"><button id="back">›</button><div id="info"><b id="ctitle"></b><small id="csub"></small></div><span id="cav"></span></header>
 <div class="scroll" id="msgs"></div>
 <form class="glass" id="send"><label class="btn ghost">📎<input type="file" id="file" hidden></label><input type="text" id="text" placeholder="پیام" maxlength="4000" autocomplete="off"><button type="button" id="mic" class="ghost">🎤</button><button>➤</button></form>
 </section>
@@ -122,7 +102,7 @@ async function auth(isNew){
 async function start(user){
   if(started)return;
   let p=ok(await db.from('profiles').select().eq('id',user.id).maybeSingle());
-  if(!p){const d=user.user_metadata;p=ok(await db.from('profiles').insert({id:user.id,username:d.username,name:d.name}).select().single())}
+  if(!p){const d=user.user_metadata;p=ok(await db.from('profiles').insert({id:user.id,username:d.username,name:d.name,avatar_url:pic}).select().single())}
   me=p;people[p.id]=p;started=true;show('home');
   const ch=db.channel('app',{config:{presence:{key:me.id}}});
   ch.on('postgres_changes',{event:'*',schema:'public',table:'messages'},load)
@@ -139,20 +119,33 @@ async function load(){
   chats=c.data;members=m.data;msgs=g.data.reverse();stories=st.data||[];
   const ids=[...new Set([me.id,...members.map(x=>x.user_id),...msgs.map(x=>x.sender),...stories.map(x=>x.user_id)])];
   (await db.from('profiles').select().in('id',ids)).data?.forEach(p=>people[p.id]=p);
-  me=people[me.id];drawList();drawStories();drawChat();
+  me=people[me.id];const end=msgs.at(-1);if(lastId!==undefined&&end?.id>lastId&&end.sender!==me.id&&!cfg.mute)beep();lastId=end?.id||0;drawList();drawStories();drawChat();
 }
 
 function drawList(){
+  const q=$('search').value.trim().toLowerCase(),set=tab==='settings';
+  $('htitle').textContent={chats:'چت‌ها',contacts:'مخاطبین',settings:'تنظیمات'}[tab];
+  $('stories').hidden=tab!=='chats';$('search').hidden=$('newBtn').hidden=set;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
   const last=c=>msgs.findLast(m=>m.chat_id===c.id);
-  $('list').replaceChildren(...[...chats].sort((a,b)=>(last(b)?.id||0)-(last(a)?.id||0)).map(c=>{
-    const l=last(c),read=members.find(x=>x.chat_id===c.id&&x.user_id===me.id)?.last_read||0;
-    const n=msgs.filter(m=>m.chat_id===c.id&&m.id>read&&m.sender!==me.id).length;
-    const icon={direct:title(c)[0],group:'👥',channel:'📢'}[c.type];
-    const row=el('div',{className:'row',onclick:()=>openChat(c.id)},el('span',{className:'av',textContent:icon}),el('div',{},el('b',{textContent:title(c)}),el('small',{textContent:l?l.body||l.file_name:'هنوز پیامی نیست'})));
-    if(n)row.append(el('span',{className:'badge',textContent:n}));
-    return row;
-  }));
-  if(!chats.length)$('list').append(el('div',{className:'row',textContent:'با دکمه «جدید» اولین چتت رو شروع کن ✨'}));
+  const rows=set?[row(av(me),me.name,'@'+me.username,myProfile),row(ic('🔖'),SV,'',saved),
+    row(ic('🔔'),'اعلان و صدا',cfg.mute?'خاموش':'روشن',()=>setCfg('mute',!cfg.mute)),
+    row(ic('🎨'),'ظاهر',cfg.light?'روشن':'تیره',()=>setCfg('light',!cfg.light)),
+    row(ic('🔤'),'اندازه متن',String(cfg.size),()=>setCfg('size',cfg.size>=20?14:cfg.size+2)),
+    row(ic('🔒'),'حریم و امنیت','تغییر رمز',changePass),
+    row(ic('🚪'),'خروج','',async()=>{await db.auth.signOut();location.reload()})]
+  :chats.filter(c=>(tab==='chats'||c.type==='direct')&&title(c).toLowerCase().includes(q))
+    .sort((a,b)=>(last(b)?.id||0)-(last(a)?.id||0)).map(c=>{
+      const l=last(c),o=c.type==='direct'?other(c):null;
+      const read=members.find(x=>x.chat_id===c.id&&x.user_id===me.id)?.last_read||0;
+      const n=msgs.filter(m=>m.chat_id===c.id&&m.id>read&&m.sender!==me.id).length;
+      const sub=tab==='contacts'?(online[o?.id]?'آنلاین':'آفلاین'):l?l.body||l.file_name:'هنوز پیامی نیست';
+      const end=el('span',{className:'end'},l?hm(l.created_at):'');
+      if(n)end.append(el('br'),el('span',{className:'badge',textContent:n}));
+      return row(av(o,title(c)),title(c),sub,()=>openChat(c.id),end);
+    });
+  $('list').replaceChildren(...rows);
+  if(!rows.length)$('list').append(el('small',{className:'empty',textContent:'با ✏️ یه چت جدید شروع کن'}));
 }
 
 function media(m){
@@ -167,7 +160,7 @@ function drawChat(){
   const c=chats.find(x=>x.id===cur);
   if(!c||!$('chat').classList.contains('on'))return;
   const o=c.type==='direct'&&other(c);
-  $('ctitle').textContent=title(c);
+  $('ctitle').textContent=title(c);$('cav').replaceChildren(av(o,title(c)));
   $('csub').textContent=o?(online[o.id]?'آنلاین':'آفلاین'):members.filter(x=>x.chat_id===cur).length+(c.type==='channel'?' دنبال‌کننده':' عضو');
   $('send').hidden=c.type==='channel'&&c.owner!==me.id;
   const list=msgs.filter(x=>x.chat_id===cur),theirs=members.find(x=>x.chat_id===cur&&x.user_id===o?.id)?.last_read||0;
@@ -178,9 +171,10 @@ function drawChat(){
     if(!nodes[m.id]){
       const b=el('div',{className:mine?'m me':'m'});
       if(c.type==='group'&&!mine)b.append(el('small',{textContent:people[m.sender]?.name||''}));
+      const r=msgs.find(x=>x.id===m.reply_to);if(r)b.append(el('small',{className:'quote',textContent:r.body||r.file_name}));
       if(m.file_path)b.append(media(m));
       b.append(el('span'),el('small'));
-      if(mine)b.onclick=e=>{if(!['AUDIO','VIDEO','A'].includes(e.target.tagName))actions(msgs.find(x=>x.id===m.id))};
+      b.onclick=e=>{if(!['AUDIO','VIDEO','A'].includes(e.target.tagName))actions(msgs.find(x=>x.id===m.id))};
       $('msgs').append(nodes[m.id]=b);added=true;
     }
     nodes[m.id].querySelector('span').textContent=m.body;
@@ -191,7 +185,7 @@ function drawChat(){
   if(end&&mine&&end.id>mine.last_read){mine.last_read=end.id;db.rpc('mark_read',{c:cur,m:end.id}).then()}
 }
 
-function openChat(id){cur=id;nodes={};$('msgs').replaceChildren();show('chat');drawChat()}
+function openChat(id){replyTo=undefined;$('text').placeholder='پیام';cur=id;nodes={};$('msgs').replaceChildren();show('chat');drawChat()}
 
 async function find(u){
   u=u.trim().toLowerCase().replace('@','');
@@ -213,7 +207,7 @@ function newSheet(){
   sheet(el('h3',{textContent:'پیدا کردن / عضو شدن'}),q,el('button',{textContent:'برو',onclick:()=>find(q.value)}),el('h3',{textContent:'ساختن'}),t,h,el('button',{textContent:'👥 ساخت گروه',onclick:()=>make('group')}),el('button',{textContent:'📢 ساخت چنل',onclick:()=>make('channel')}));
 }
 
-const head=(name,id)=>[el('span',{className:'av',textContent:name[0]}),el('h2',{textContent:name}),el('small',{textContent:'@'+id,dir:'ltr'})];
+const head=(name,id,p)=>[av(p,name),el('h2',{textContent:name}),el('small',{textContent:'@'+id,dir:'ltr'})];
 const songs=(p,edit)=>(p.playlist||[]).map((s,i)=>{
   const d=el('div',{className:'row'},el('div',{},el('b',{textContent:'🎵 '+s.name}),el('audio',{src:url(s.path),controls:true,preload:'none'})));
   if(edit)d.append(el('button',{className:'ghost',textContent:'✕',onclick:()=>saveMe({playlist:me.playlist.filter((_,j)=>j!==i)})}));
@@ -221,33 +215,28 @@ const songs=(p,edit)=>(p.playlist||[]).map((s,i)=>{
 });
 
 async function saveMe(data){
-  me=people[me.id]=ok(await db.from('profiles').update(data).eq('id',me.id).select().single());myProfile();
+  me=people[me.id]=ok(await db.from('profiles').update(data).eq('id',me.id).select().single());drawList();myProfile();
 }
 
 function myProfile(){
   const n=el('input',{value:me.name,maxLength:40}),b=el('textarea',{value:me.bio||'',placeholder:'بیو',maxLength:150});
-  const f=el('input',{type:'file',accept:'audio/*',hidden:true,onchange:async()=>{
-    const s=f.files[0];if(!s)return;
-    const path=await upload(s);saveMe({playlist:[...(me.playlist||[]),{name:s.name,path}]});
-  }});
-  sheet(...head(me.name,me.username),n,b,el('button',{textContent:'ذخیره',onclick:()=>n.value.trim()&&saveMe({name:n.value.trim(),bio:b.value.trim()})}),el('h3',{textContent:'پلی‌لیست من'}),...songs(me,true),el('label',{className:'btn ghost'},'＋ افزودن آهنگ',f),el('button',{className:'ghost',textContent:'خروج',onclick:async()=>{await db.auth.signOut();location.reload()}}));
+  const ph=el('input',{type:'file',accept:'image/*',hidden:true,onchange:async()=>ph.files[0]&&saveMe({avatar_url:await shrink(ph.files[0])})});
+  const f=el('input',{type:'file',accept:'audio/*',hidden:true,onchange:async()=>{const x=f.files[0];if(!x)return;const path=await upload(x);saveMe({playlist:[...(me.playlist||[]),{name:x.name,path}]})}});
+  sheet(...head(me.name,me.username,me),el('label',{className:'btn'},'📷 عکس پروفایل',ph),n,b,el('button',{textContent:'ذخیره',onclick:()=>n.value.trim()&&saveMe({name:n.value.trim(),bio:b.value.trim()})}),el('h3',{textContent:'پلی‌لیست'}),...songs(me,true),el('label',{className:'btn'},'＋ افزودن آهنگ',f));
 }
 
 $('info').onclick=()=>{
   const c=chats.find(x=>x.id===cur);
   if(c.type!=='direct')return sheet(...head(c.title,c.handle));
   const p=other(c);
-  sheet(...head(p.name,p.username),el('p',{textContent:p.bio||''}),...songs(p));
+  sheet(...head(p.name,p.username,p),el('p',{textContent:p.bio||''}),...songs(p));
 };
-$('login').onclick=()=>auth(false);
-$('signup').onclick=()=>auth(true);
 $('newBtn').onclick=newSheet;
-$('meBtn').onclick=myProfile;
 $('back').onclick=()=>{cur=null;$('msgs').replaceChildren();show('home');drawList()};
 $('send').onsubmit=async e=>{
   e.preventDefault();
   const body=$('text').value.trim();if(!body)return;
-  ok(await db.from('messages').insert({chat_id:cur,body}));$('text').value='';load();
+  ok(await db.from('messages').insert({chat_id:cur,body,reply_to:replyTo}));replyTo=undefined;$('text').placeholder='پیام';$('text').value='';load();
 };
 let stories=[],rec;
 async function sendFile(f,chat){
@@ -275,14 +264,17 @@ $('mic').onclick=async()=>{
 };
 $('back').addEventListener('click',()=>stopMic(false));
 function actions(m){
-  const t=el('textarea',{value:m.body,rows:3});
-  sheet(t,el('button',{textContent:'✏️ ذخیره ویرایش',onclick:async()=>{ok(await db.from('messages').update({body:t.value.trim(),edited:true}).eq('id',m.id));close();load()}}),
-    el('button',{textContent:'🗑 حذف پیام',onclick:async()=>{ok(await db.from('messages').delete().eq('id',m.id));if(m.file_path)await db.storage.from('files').remove([m.file_path]);close();load()}}));
+  const mine=m.sender===me.id,t=el('textarea',{value:m.body,rows:3,readOnly:!mine});
+  const k=[t,el('button',{textContent:'↩️ پاسخ',onclick:()=>{replyTo=m.id;$('text').placeholder='پاسخ به: '+(m.body||m.file_name).slice(0,25);close()}}),
+    el('button',{textContent:'📋 کپی',onclick:()=>{navigator.clipboard.writeText(m.body);close()}})];
+  if(mine)k.push(el('button',{textContent:'✏️ ذخیره ویرایش',onclick:async()=>{ok(await db.from('messages').update({body:t.value.trim(),edited:true}).eq('id',m.id));close();load()}}),
+    el('button',{textContent:'🗑 حذف',onclick:async()=>{ok(await db.from('messages').delete().eq('id',m.id));if(m.file_path)await db.storage.from('files').remove([m.file_path]);close();load()}}));
+  sheet(...k);
 }
 function drawStories(){
   $('rings').replaceChildren(...[...new Set(stories.map(x=>x.user_id))].map(id=>{
     const name=id===me.id?'من':people[id]?.name||'؟';
-    return el('button',{className:'story',onclick:()=>view(id,0)},el('span',{className:'av',textContent:name[0]}),name);
+    return el('button',{className:'story',onclick:()=>view(id,0)},av(people[id],name),name);
   }));
 }
 function view(uid,i){
@@ -299,9 +291,38 @@ $('storyFile').onchange=async()=>{
   const file_path=await upload(f);ok(await db.from('stories').insert({file_path,file_type:f.type}));
   $('storyFile').value='';load();alert('استوری گذاشته شد');
 };
-$('u').onfocus=()=>$('logo').textContent='👀';
-$('p').onfocus=()=>$('logo').textContent='🙈';
-$('n').onfocus=()=>$('logo').textContent='🥳';
+let tab='chats',replyTo,lastId,pic=null,mode,at=0;
+const SV='پیام‌های ذخیره‌شده';
+const av=(p,name)=>p?.avatar_url?.startsWith('data:image/')?el('img',{className:'av',src:p.avatar_url}):el('span',{className:'av',textContent:(name||p?.name||'?')[0]});
+const hm=d=>new Date(d).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+const row=(img,name,sub,onclick,...end)=>el('div',{className:'row',onclick},img,el('div',{},el('b',{textContent:name}),el('small',{textContent:sub})),...end);
+const ic=t=>el('span',{className:'ic',textContent:t});
+const cfg={mute:false,light:false,size:16};
+try{Object.assign(cfg,JSON.parse(localStorage.cfg))}catch{}
+function apply(){document.body.classList.toggle('light',cfg.light);document.body.style.setProperty('--fs',cfg.size+'px')}
+function setCfg(k,v){cfg[k]=v;try{localStorage.cfg=JSON.stringify(cfg)}catch{}apply();drawList()}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();g.gain.value=.08;o.frequency.value=880;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.12)}catch{}}
+async function changePass(){const password=prompt('رمز جدید (حداقل ۶ حرف)');if(password?.length>=6){ok(await db.auth.updateUser({password}));alert('رمز عوض شد')}}
+async function saved(){
+  const c=chats.find(x=>x.owner===me.id&&x.title===SV);if(c)return openChat(c.id);
+  const id=ok(await db.rpc('new_chat',{kind:'group',name:SV,uname:'sv_'+crypto.randomUUID().replace(/-/g,'').slice(0,17)}));
+  await load();openChat(id);
+}
+async function shrink(f){
+  const i=await createImageBitmap(f),m=Math.min(i.width,i.height),c=el('canvas',{width:160,height:160});
+  c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,160,160);return c.toDataURL('image/jpeg',.8);
+}
+function go(i){at=i;document.querySelectorAll('.step').forEach(x=>x.hidden=+x.dataset.s!==i);$('prev').hidden=!i;$('err').textContent=''}
+$('goSign').onclick=()=>{mode=true;go(1)};
+$('goLogin').onclick=()=>{mode=false;go(1)};
+$('prev').onclick=()=>go(at-1);
+$('n1').onclick=()=>/^@?[a-z0-9_]{4,20}$/i.test($('u').value.trim())?go(2):$('err').textContent='آیدی درست نیست';
+$('n2').onclick=()=>$('p').value.length<6?$('err').textContent='رمز کوتاهه':mode?go(3):auth(false);
+$('signup').onclick=()=>auth(true);
+$('pic').onchange=async()=>{const f=$('pic').files[0];if(!f)return;pic=await shrink(f);$('picView').style.backgroundImage=`url(${pic})`};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;drawList()});
+$('search').oninput=drawList;
+apply();go(0);
 db.auth.getSession().then(({data})=>{if(data.session)start(data.session.user)});
 </script>
 </body>
