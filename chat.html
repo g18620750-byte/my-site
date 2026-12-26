@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>چت من</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#17212b;--mute:#738496;--brand:#2b7fd4;--mine:#d8ecff;--line:#dfe5ec}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1621;--card:#17212b;--ink:#eef3f8;--mute:#8295a8;--brand:#4a9be8;--mine:#2b5278;--line:#26313d;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;font-family:Vazirmatn,Tahoma,sans-serif}
+html,body{height:100%;background:var(--bg);color:var(--ink)}
+.screen{display:none;flex-direction:column;height:100dvh;max-width:600px;margin:auto;background:var(--card)}
+.screen.on{display:flex}
+header{display:flex;gap:8px;align-items:center;padding:10px;background:var(--brand);color:#fff}
+header div{flex:1;min-width:0}
+header small{display:block;opacity:.85}
+input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+button{padding:11px 14px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:15px}
+.form{display:flex;flex-direction:column;gap:10px;padding:24px}
+.ghost{background:none;color:var(--brand)}
+header button{background:rgba(255,255,255,.18)}
+.bar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.list{flex:1;overflow-y:auto}
+.row{padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.row small{display:block;color:var(--mute);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:65vw}
+.badge{background:var(--brand);color:#fff;border-radius:20px;padding:2px 9px;align-self:center}
+#msgs{flex:1;overflow-y:auto;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.m{max-width:80%;padding:8px 12px;border-radius:14px;background:var(--card);align-self:flex-end;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-start;background:var(--mine)}
+.m small{display:block;font-size:11px;color:var(--mute)}
+.err{color:#e0555f;min-height:20px}
+</style>
+</head>
+<body>
+<section class="screen on" id="auth"><div class="form">
+<h2>چت من</h2>
+<input id="u" placeholder="آیدی (انگلیسی، ۴ تا ۲۰ حرف)" dir="ltr" autocapitalize="off">
+<input id="p" type="password" placeholder="رمز (حداقل ۶ حرف)" dir="ltr">
+<input id="n" placeholder="اسم نمایشی (فقط برای ثبت‌نام)">
+<button id="login">ورود</button><button id="signup" class="ghost">ساخت اکانت جدید</button>
+<p class="err" id="err"></p>
+</div></section>
+
+<section class="screen" id="home">
+<header><div><b id="myname"></b><small id="myid" dir="ltr"></small></div><button id="edit">پروفایل</button></header>
+<div class="bar"><input id="q" placeholder="آیدی طرف مقابل" dir="ltr" autocapitalize="off"><button id="find">پیدا کن</button></div>
+<div class="list" id="list"></div>
+</section>
+
+<section class="screen" id="profile">
+<header><button class="back">برگشت</button><div><b>پروفایل من</b></div></header>
+<div class="form"><input id="en" placeholder="اسم" maxlength="40"><textarea id="eb" placeholder="بیو" maxlength="150" rows="3"></textarea>
+<button id="save">ذخیره</button><button id="logout" class="ghost">خروج از حساب</button></div>
+</section>
+
+<section class="screen" id="chat">
+<header><button class="back">برگشت</button><div><b id="pname"></b><small id="pinfo"></small></div></header>
+<div id="msgs"></div>
+<form class="bar" id="send"><input id="text" placeholder="پیام..." maxlength="4000" autocomplete="off"><button>ارسال</button></form>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient('https://wcigpknbzifanhgdsvvw.supabase.co','sb_publishable_Av1nuhw1FCeEcW1nTcYfTQ_WZU6drIX');
+const $=id=>document.getElementById(id);
+let me,peer,msgs=[],people={},online={},channel;
+const show=id=>document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+
+async function auth(isNew){
+  const u=$('u').value.trim().toLowerCase().replace('@',''),password=$('p').value;
+  $('err').textContent='';
+  if(!/^[a-z0-9_]{4,20}$/.test(u))return $('err').textContent='آیدی باید ۴ تا ۲۰ حرف انگلیسی، عدد یا _ باشه';
+  const email=u+'@g18620750-byte.github.io';
+  const {data,error}=isNew
+    ?await db.auth.signUp({email,password,options:{data:{username:u,name:$('n').value.trim().slice(0,40)||u}}})
+    :await db.auth.signInWithPassword({email,password});
+  if(error)return $('err').textContent=(isNew?'ثبت‌نام نشد: ':'ورود نشد: ')+error.message;
+  if(!data.session)return $('err').textContent='توی Supabase گزینه Confirm email رو خاموش کن';
+  start(data.session.user);
+}
+
+async function start(user){
+  let {data,error}=await db.from('profiles').select().eq('id',user.id).maybeSingle();
+  if(!data&&!error){
+    const m=user.user_metadata;
+    ({data,error}=await db.from('profiles').insert({id:user.id,username:m.username,name:m.name}).select().single());
+  }
+  if(error)return $('err').textContent='خطا: '+error.message;
+  me=data;$('myname').textContent=me.name;$('myid').textContent='@'+me.username;
+  show('home');
+  channel=db.channel('app',{config:{presence:{key:me.id}}});
+  channel.on('postgres_changes',{event:'*',schema:'public',table:'messages'},load)
+    .on('presence',{event:'sync'},()=>{online=channel.presenceState();header()})
+    .subscribe(s=>{if(s==='SUBSCRIBED'){channel.track({});load()}});
+  load();
+}
+
+async function load(){
+  const {data,error}=await db.from('messages').select().order('id',{ascending:false}).limit(1000);
+  if(error)return;
+  msgs=data.reverse();
+  const ids=[...new Set(msgs.map(m=>m.sender===me.id?m.receiver:m.sender))];
+  if(ids.length){const r=await db.from('profiles').select().in('id',ids);(r.data||[]).forEach(p=>people[p.id]=p)}
+  drawList();drawChat();
+}
+
+function drawList(){
+  const last={},unread={};
+  msgs.forEach(m=>{
+    const other=m.sender===me.id?m.receiver:m.sender;last[other]=m;
+    if(m.receiver===me.id&&!m.read_at)unread[other]=(unread[other]||0)+1;
+  });
+  $('list').replaceChildren(...Object.keys(last).sort((a,b)=>last[b].id-last[a].id).filter(id=>people[id]).map(id=>{
+    const row=el('div','row'),info=el('div');
+    info.append(el('b',null,people[id].name),el('small',null,last[id].body));row.append(info);
+    if(unread[id])row.append(el('span','badge',unread[id]));
+    row.onclick=()=>openChat(people[id]);return row;
+  }));
+  if(!$('list').children.length)$('list').append(el('div','row','آیدی یکی رو بالا بزن تا چت شروع بشه'));
+}
+
+function header(){
+  if(!peer)return;
+  $('pname').textContent=peer.name;
+  $('pinfo').textContent=(online[peer.id]?'آنلاین':'آفلاین')+' | @'+peer.username+(peer.bio?' | '+peer.bio:'');
+}
+
+function drawChat(){
+  if(!peer||!$('chat').classList.contains('on'))return;
+  const box=$('msgs');
+  box.replaceChildren(...msgs.filter(m=>m.sender===peer.id&&m.receiver===me.id||m.sender===me.id&&m.receiver===peer.id).map(m=>{
+    const mine=m.sender===me.id,b=el('div',mine?'m me':'m',m.body);
+    const time=new Date(m.created_at).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+    b.append(el('small',null,time+(mine?(m.read_at?' ✓✓':' ✓'):'')));return b;
+  }));
+  box.scrollTop=box.scrollHeight;
+  if(msgs.some(m=>m.sender===peer.id&&m.receiver===me.id&&!m.read_at))
+    db.from('messages').update({read_at:new Date().toISOString()}).eq('sender',peer.id).eq('receiver',me.id).is('read_at',null).then(load);
+}
+
+function openChat(p){peer=p;people[p.id]=p;show('chat');header();drawChat()}
+
+$('login').onclick=()=>auth(false);
+$('signup').onclick=()=>auth(true);
+$('find').onclick=async()=>{
+  const u=$('q').value.trim().toLowerCase().replace('@','');
+  const {data}=await db.from('profiles').select().eq('username',u).maybeSingle();
+  if(!data)return alert('همچین آیدی‌ای پیدا نشد');
+  if(data.id===me.id)return alert('این آیدی خودته');
+  $('q').value='';openChat(data);
+};
+$('send').onsubmit=async e=>{
+  e.preventDefault();
+  const body=$('text').value.trim();if(!body)return;
+  $('text').value='';
+  const {error}=await db.from('messages').insert({receiver:peer.id,body});
+  if(error){$('text').value=body;alert('ارسال نشد: '+error.message)}else load();
+};
+$('edit').onclick=()=>{$('en').value=me.name;$('eb').value=me.bio||'';show('profile')};
+$('save').onclick=async()=>{
+  const name=$('en').value.trim();if(!name)return alert('اسم خالیه');
+  const {data,error}=await db.from('profiles').update({name,bio:$('eb').value.trim()}).eq('id',me.id).select().single();
+  if(error)return alert(error.message);
+  me=data;$('myname').textContent=me.name;show('home');
+};
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{peer=null;show('home');drawList()});
+$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
+db.auth.getSession().then(({data})=>{if(data.session)start(data.session.user)});
+</script>
+</body>
+</html>
